@@ -1,10 +1,13 @@
 
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routes.detection import router as detection_router
 
 from database import check_database
 from routes.attendance import router as attendance_router
+from routes.detection import router as detection_router
+
 
 app = FastAPI(
     title="Smart Attendance API",
@@ -12,16 +15,27 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# Frontend URLs allowed to access this backend
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+# Add your Vercel URL in Render environment variables
+vercel_url = os.getenv("FRONTEND_URL")
+
+if vercel_url:
+    allowed_origins.append(vercel_url.rstrip("/"))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+# API routes
 app.include_router(attendance_router)
 app.include_router(detection_router)
 

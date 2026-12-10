@@ -1,6 +1,11 @@
+
 fastapi
 uvicorn[standard]
 pymongo
 dnspython
 python-dotenv
 pydantic
+python-multipart
+onnxruntime
+opencv-python-headless
+numpy
